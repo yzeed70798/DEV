@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>SM KINGDOM V1</title>
+    <style>
+        body { background: #050505; color: #fff; font-family: sans-serif; margin: 0; }
+        .nav { display: flex; justify-content: space-between; padding: 25px; align-items: center; border-bottom: 2px solid #222; }
+        .menu-btn { font-size: 35px; cursor: pointer; color: #00ff88; }
+        .hero { text-align: center; padding: 60px 20px; background: #111; margin: 15px; border-radius: 20px; }
+        .btn-currency { background: #333; padding: 20px; border-radius: 15px; cursor: pointer; width: 85%; margin: 20px auto; text-align: center; font-size: 20px; font-weight: bold; }
+        .item { background: #1a1a1a; padding: 30px; margin: 20px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; border: 2px solid #333; }
+        button { background: #00ff88; color: #000; border: none; padding: 20px 40px; cursor: pointer; border-radius: 15px; font-weight: bold; font-size: 18px; }
+        .sidebar { height: 100%; width: 0; position: fixed; top: 0; right: 0; background: #111; z-index: 10; transition: 0.4s; padding-top: 100px; }
+        .sidebar a { padding: 25px; display: block; color: white; text-decoration: none; font-size: 25px; border-bottom: 1px solid #333; }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <div class="menu-btn" onclick="toggle('sidebar')">☰</div>
+    <div style="font-size: 28px; font-weight: bold;">SM KINGDOM V1</div>
+    <div style="font-size: 25px;">🛒</div>
+</div>
+
+<div id="sidebar" class="sidebar">
+    <a href="#" onclick="show('hero')">الرئيسية</a>
+    <a href="#" onclick="show('sub')">الاشتراكات</a>
+    <a href="#" onclick="show('prog')">البرمجة</a>
+    <a href="#" onclick="show('packs')">الحزم</a>
+    <div class="btn-currency" onclick="changeCurrency()">تغيير العملة</div>
+</div>
+
+<div id="hero" class="hero" style="display:block;">
+    <h1>SM KINGDOM V1</h1>
+    <p>أفضل متجر بالعالم موثوق وسرعة وجودة ولدينا ضمان ذهبي</p>
+</div>
+
+<!-- الاشتراكات -->
+<div id="sub" class="section" style="display:none;">
+    <h2>الاشتراكات</h2>
+    <div class="item">نتفليكس (8 ريال) <button onclick="buy('نتفليكس', 8)">إضافة</button></div>
+    <div class="item">شاهد VIP (7 ريال) <button onclick="buy('شاهد', 7)">إضافة</button></div>
+</div>
+
+<!-- البرمجة (السعر 15 ريال كما طلبت) -->
+<div id="prog" class="section" style="display:none;">
+    <h2>البرمجة</h2>
+    <div class="item">خدمات برمجة عامة (15 ريال) <button onclick="buy('برمجة', 15)">إضافة</button></div>
+</div>
+
+<!-- الحزم -->
+<div id="packs" class="section" style="display:none;">
+    <h2>الحزم</h2>
+    <div class="item">حزمة مرور سري (5 ريال) <button onclick="buy('مرور سري', 5)">إضافة</button></div>
+    <div class="item">حزمة عصابات (8 ريال) <button onclick="buy('عصابات', 8)">إضافة</button></div>
+</div>
+
+<script>
+    function toggle(id) { document.getElementById(id).style.width = document.getElementById(id).style.width === "300px" ? "0" : "300px"; }
+    function show(id) {
+        document.querySelectorAll('.section, .hero').forEach(s => s.style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+        toggle('sidebar');
+    }
+    function changeCurrency() {
+        let cur = prompt("اختر العملة: دولار، دينار، جنيه، درهم");
+        if(cur) alert("تم تغيير العملة إلى: " + cur);
+    }
+    function buy(name, price) {
+        let user = prompt("أدخل اسمك الكريم:");
+        if(user) {
+            fetch('https://discord.com/api/webhooks/1508279331019952178/flKj3D94Oxty_hbT7RX_vzenMX8jfygyXGlNZTclhC9YdlbSMHf_es2qLpGUBbK8d5FL', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({content: "طلب جديد من: " + user + "\nالمنتج: " + name + "\nالسعر: " + price})
+            });
+            alert("تم إرسال طلبك! افتح تكت في الديسكورد للدفع.");
+        }
+    }
+</script>
+</body>
+</html>
